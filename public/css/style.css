@@ -128,3 +128,14 @@ img {
     height: 400px;
     width: 70vh;
 }
+
+.listing-card .card-img-top {
+    height: 150px !important;
+    object-fit: cover !important;
+}
+
+@media (max-width: 767px) {
+    .listing-card .card-img-top {
+        height: 120px !important;
+    }
+}

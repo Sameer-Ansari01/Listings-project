@@ -11,9 +11,9 @@ const listingSchema = new mongoose.Schema({
 
 
     image: {
-
-        url: String,
         filename: String,
+        url: String,
+
     },
     price: Number,
     location: String,
