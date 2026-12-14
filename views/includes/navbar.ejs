@@ -111,44 +111,6 @@
         .fa-compass {
             font-size: 1.5rem;
         }
-
-        /* iPad and Tablet */
-        @media (min-width: 768px) and (max-width: 1024px) {
-
-            #filters {
-                display: flex !important;
-                flex-wrap: nowrap !important;
-                align-items: center;
-                width: 100%;
-                gap: 15px;
-            }
-
-            .filter-container {
-                display: flex !important;
-                flex-wrap: nowrap !important;
-                overflow-x: auto;
-                overflow-y: hidden;
-                gap: 15px;
-                flex: 1;
-                min-width: 0;
-                scrollbar-width: none;
-            }
-
-            .filter-container::-webkit-scrollbar {
-                display: none;
-            }
-
-            .filter-container .filter {
-                flex: 0 0 auto;
-                margin: 10px 0;
-                min-width: 65px;
-            }
-
-            #filters .form-field {
-                flex: 0 0 auto;
-                margin: 10px 0;
-            }
-        }
     }
 </style>
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
@@ -162,7 +124,7 @@
 
             <div class="navbar-nav">
 
-                <a class="nav-link" href="/listings">Explore</a>
+                <a class="nav-link" href="/listings"><b>Explore</b></a>
             </div>
             <div class="navbar-nav ms-auto">
                 <form class="d-flex" role="search">
@@ -173,7 +135,7 @@
             </div>
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="/listings/new">Add Listing</a>
-                <% if (typeof currUser==="undefined" || !currUser) { %>
+                <% if (!currUser) { %>
                     <a class="nav-link" href="/signup"><b>Sign up</b></a>
                     <a class="nav-link" href="/login"><b>Log in</b></a>
                     <% } else { %>

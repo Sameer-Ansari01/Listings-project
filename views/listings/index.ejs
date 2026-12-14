@@ -85,6 +85,40 @@
             display: none;
         }
 
+        /* All screen sizes - horizontal filters */
+        #filters .filter-container {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            overflow-y: hidden;
+            gap: 20px;
+            width: 100%;
+            scrollbar-width: none;
+        }
+
+        #filters .filter-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        #filters .filter-container .filter {
+            flex: 0 0 auto !important;
+            min-width: 65px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        /* Tax switch below all icons */
+        #filters {
+            display: block !important;
+        }
+
+        #filters .form-field {
+            display: flex;
+            width: fit-content;
+            margin: 10px 0;
+        }
+
         @media (max-width: 767px) {
 
             #filters {
@@ -116,6 +150,44 @@
                 display: flex;
                 width: fit-content;
                 margin: 10px 0;
+            }
+
+            /* iPad and Tablet */
+            @media (min-width: 768px) and (max-width: 1024px) {
+
+                #filters {
+                    display: flex !important;
+                    flex-wrap: nowrap !important;
+                    align-items: center;
+                    width: 100%;
+                    gap: 15px;
+                }
+
+                .filter-container {
+                    display: flex !important;
+                    flex-wrap: nowrap !important;
+                    overflow-x: auto;
+                    overflow-y: hidden;
+                    gap: 15px;
+                    flex: 1;
+                    min-width: 0;
+                    scrollbar-width: none;
+                }
+
+                .filter-container::-webkit-scrollbar {
+                    display: none;
+                }
+
+                .filter-container .filter {
+                    flex: 0 0 auto;
+                    margin: 10px 0;
+                    min-width: 65px;
+                }
+
+                #filters .form-field {
+                    flex: 0 0 auto;
+                    margin: 10px 0;
+                }
             }
         }
     </style>
