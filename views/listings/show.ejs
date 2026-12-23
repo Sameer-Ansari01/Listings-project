@@ -1,4 +1,5 @@
 <% layout("/layouts/boilerplater") %>
+
     <script>
         const mapToken = "<%= process.env.MAP_TOKEN %>";
         const coordinates = <%= JSON.stringify(listing.geometry.coordinates) %>;
@@ -6,7 +7,7 @@
 
 
 
-    <div class="col-8 offset-3">
+    <div class="col-8 offset-3 show-title">
         <h3>
             <%= listing.title %>
         </h3>

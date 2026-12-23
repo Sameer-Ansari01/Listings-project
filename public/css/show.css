@@ -1,0 +1,75 @@
+/* Show Listing Responsive */
+
+@media (max-width: 767px) {
+
+    /* Listing title */
+    .show-title {
+        width: 100%;
+        margin: 15px 0;
+        padding: 0 10px;
+    }
+
+    /* Listing card */
+    .show-card {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 10px !important;
+    }
+
+    .show-img {
+        width: 100% !important;
+        height: 220px !important;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .show-card .card-body {
+        padding: 12px 5px !important;
+    }
+
+    /* Edit and Delete buttons */
+    .btns {
+        display: flex;
+        gap: 10px;
+        padding: 0 10px;
+    }
+
+    .btns a,
+    .btns form,
+    .btns button {
+        flex: 1;
+        width: 100%;
+        margin: 0 !important;
+        text-align: center;
+    }
+
+    /* Review section */
+    .col-8.offset-3.mb-3 {
+        width: 100% !important;
+        margin: 20px 0 !important;
+        padding: 0 10px;
+    }
+
+    /* Review cards */
+    .col-5.mb-3.ms-3 {
+        width: 100% !important;
+        margin: 10px 0 !important;
+    }
+
+    /* Map */
+    #map {
+        width: 100% !important;
+        height: 280px !important;
+    }
+
+    .col-6.offset-3.mb-3 {
+        width: 100% !important;
+        margin: 20px 0 !important;
+        padding: 0 10px;
+    }
+
+    /* Rating */
+    .starability-slot {
+        max-width: 100%;
+    }
+}
