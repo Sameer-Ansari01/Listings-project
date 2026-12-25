@@ -76,7 +76,7 @@ module.exports.renderEditForm = async (req, res) => {
         return res.redirect("/listings");
     }
 
-    if (!listing.owner.equals(req.user._id)) {
+    if (!listing.owner.equals(req.user._id) && req.user.role !== "admin") {
         req.flash("error", "You don't have permission to edit!");
         return res.redirect(`/listings/${id}`);
     }
@@ -98,7 +98,7 @@ module.exports.updateListing = async (req, res) => {
         return res.redirect("/listings");
     }
 
-    if (!listing.owner.equals(req.user._id)) {
+    if (!listing.owner.equals(req.user._id) && req.user.role !== "admin") {
         req.flash("error", "You don't have permission to edit!");
         return res.redirect(`/listings/${id}`);
     }
@@ -120,7 +120,7 @@ module.exports.destroyListing = async (req, res) => {
         return res.redirect("/listings");
     }
 
-    if (!listing.owner.equals(req.user._id)) {
+    if (!listing.owner.equals(req.user._id) && req.user.role !== "admin") {
         req.flash("error", "You don't have permission to delete!");
         return res.redirect(`/listings/${id}`);
     }

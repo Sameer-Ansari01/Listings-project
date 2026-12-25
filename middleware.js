@@ -1,4 +1,4 @@
-const Review = require("./models/review");
+const Review = require("./models/review.js");
 const ExpressError = require("./utils/ExpressError.js");
 const { listingSchema, reviewSchema } = require("./schema.js");
 
@@ -12,7 +12,22 @@ module.exports.isLoggedIn = (req, res, next) => {
         return res.redirect("/login");
     }
     next();
-}
+};
+
+// Admin Middleware
+module.exports.isAdmin = (req, res, next) => {
+    if (!req.isAuthenticated()) {
+        req.flash("error", "Please login first!");
+        return res.redirect("/login");
+    }
+
+    if (req.user.role !== "admin") {
+        req.flash("error", "Admin access required!");
+        return res.redirect("/listings");
+    }
+
+    next();
+};
 module.exports.saveRedirectUrl = (req, res, next) => {
     if (req.session.redirectUrl) {
         res.locals.redirectUrl = req.session.redirectUrl;
@@ -54,7 +69,12 @@ module.exports.isReviewAuthor = async (req, res, next) => {
 
     let review = await Review.findById(reviewId);
 
-    if (!review.author.equals(res.locals.currUser._id)) {
+    if (!review) {
+        req.flash("error", "Review not found!");
+        return res.redirect(`/listings/${req.params.id}`);
+    }
+
+    if (!review.author.equals(res.locals.currUser._id) && req.user.role !== "admin") {
         req.flash("error", "You are not the author!");
         return res.redirect(`/listings/${id}`);
     }
